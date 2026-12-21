@@ -59,7 +59,9 @@
 
 | ブランチ名 | 担当 | 目的 | 状態 |
 |-----------|------|------|------|
-| claude/add-downloadable-app-version-YBkVr | Claude | DL版設定、ドキュメント | 作業中 |
+| claude/add-downloadable-app-version-YBkVr | Claude | ワークフロー・全体設計図の更新、build 分割 | PR 予定 |
+| feature/ui-redesign | （不明） | UI部品、ホーム画面の作り直し | main 未統合 |
+| feature/scenario-design-docs-20260620 | （不明） | 30日分のシナリオ設計書・下書き | main 未統合 |
 
 ---
 
