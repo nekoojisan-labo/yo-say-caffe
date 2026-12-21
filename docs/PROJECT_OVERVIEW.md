@@ -6,15 +6,26 @@
 
 ## 📊 現状サマリー
 
-### リポジトリ状態
+### リポジトリ状態（2026-12-21 時点）
 ```
 yo-say-caffe/
-├── main                          ← 安定版（リリース用）
-├── feature/goro-port             ← 統合ブランチ（= develop）
-└── 作業ブランチ
+├── main                          ← 安定版。push で GitHub Pages に自動デプロイ
+└── 作業ブランチ（PR の宛先は main）
     ├── claude/{タスク名}         ← Claude Code 作業
-    └── codex/{タスク名}          ← Codex/他AI 作業
+    ├── codex/{タスク名}          ← Codex 作業
+    └── feature/{タスク名}        ← 人間・その他の作業
 ```
+
+**main 未統合のブランチ**
+
+| ブランチ | 中身 |
+|---------|------|
+| `feature/ui-redesign` | UI部品（`components/ui/*`、アイコン）、ホーム画面の作り直し |
+| `feature/scenario-design-docs-20260620` | 30日分のシナリオ設計書・下書き（`docs/scenario/`） |
+
+### ビルド
+- `npm run build` … Vite のみ（型エラーがあっても通る。CI と同じ）
+- `npm run build:strict` … 型チェック込み（現状は型エラー約40件で失敗）
 
 ### 実装完成度
 
@@ -146,7 +157,9 @@ src/
 
 ### Phase 1: 基盤完成 [🔴 高優先]
 ```
-□ 1-1. feature/goro-port と main の差分確認・整理
+□ 1-1. 未統合ブランチ（ui-redesign / scenario-design-docs）を main に統合
+□ 1-1b. 型エラーを0件にして build:strict を通す
+□ 1-1c. シナリオ下書き（docs/scenario）をコード化（Day1〜3 から）
 □ 1-2. ScenarioScreen.tsx の動作確認・改善
 □ 1-3. 全画面の遷移テスト
 ```
@@ -194,18 +207,17 @@ src/
 main (本番)
  │   ← nekoojisan がレビュー・マージ
  │
- └── feature/goro-port (統合ブランチ)
-      │   ← AI同士でマージOK
-      │
-      ├── claude/{タスク名}   Claude Code 作業
-      │
-      └── codex/{タスク名}    Codex/他AI 作業
+ ├── claude/{タスク名}   Claude Code 作業
+ ├── codex/{タスク名}    Codex 作業
+ └── feature/{タスク名}  人間・その他の作業
 ```
 
 ### PR フロー
-1. **作業ブランチで実装** → こまめにコミット
-2. **feature/goro-port へ PR** → AI同士で確認してマージ
-3. **まとまったら main へ PR** → nekoojisan がレビュー・マージ
+1. **main から作業ブランチを切って実装** → こまめにコミット
+2. **main へ PR**（1PR = 1つのまとまった作業）
+3. **nekoojisan がレビュー・マージ** → GitHub Pages に自動反映
+
+詳細は [WORKFLOW.md](./WORKFLOW.md)
 
 ---
 
@@ -216,7 +228,7 @@ main (本番)
 | **AI-A (UI)** | 画面実装、UIコンポーネント | `components/common/screens/*` |
 | **AI-B (シナリオ)** | イベント・シナリオ執筆 | `game/scenarios/*` |
 | **人間** | アセット準備（画像・音声） | `assets/*` |
-| **共同** | レビュー・統合・テスト | feature/goro-port |
+| **nekoojisan** | レビュー・マージ・テストプレイ | main |
 
 ---
 
@@ -257,4 +269,4 @@ main (本番)
 
 ---
 
-*最終更新: 2025年2月*
+*最終更新: 2026年12月*

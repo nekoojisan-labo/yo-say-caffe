@@ -7,16 +7,18 @@
 ## 📌 30秒でわかる開発フロー
 
 ```
-あなたの作業ブランチ    develop(統合)      main(本番)
-       │                    │                 │
-       │  ① 作業完了        │                 │
-       ├──────PR──────────→│                 │
-       │                    │  ② まとまったら │
-       │                    ├───────PR──────→│
-       │                    │                 │
-                         AI同士で            nekoojisan
-                         マージOK            がレビュー
+あなたの作業ブランチ              main(本番・GitHub Pagesに自動公開)
+       │                               │
+       │  ① main から作業ブランチを切る │
+       │  ② 作業・コミット              │
+       ├────────── ③ PR ─────────────→│
+       │                               │
+                                  nekoojisan が
+                                  レビューしてマージ
 ```
+
+- 統合用の中間ブランチ（develop / feature/goro-port）は使いません。PR の宛先は常に `main` です
+- 1つの PR は「1つのまとまった作業」にします（細かいコミットはブランチ内でまとめてから出す）
 
 ---
 
@@ -25,18 +27,15 @@
 ```
 main (本番)
  │
- └── develop (AI作業の統合先)
-      │
-      ├── claude/xxx (Claude Code の作業)
-      │
-      └── codex/xxx  (Codex/他AIの作業)
+ ├── claude/xxx   (Claude Code の作業)
+ ├── codex/xxx    (Codex の作業)
+ └── feature/xxx  (人間・その他の作業)
 ```
 
 | ブランチ | 用途 | マージ権限 |
 |---------|------|-----------|
-| `main` | 安定版・リリース用 | **nekoojisanのみ** |
-| `develop` | AI作業の統合 | AI同士でOK |
-| `claude/*`, `codex/*` | 各AIの作業用 | 本人のみ |
+| `main` | 安定版。push すると GitHub Pages に自動デプロイ | **nekoojisanのみ** |
+| `claude/*`, `codex/*`, `feature/*` | 各自の作業用 | 本人のみ |
 
 ---
 
@@ -44,25 +43,25 @@ main (本番)
 
 ### Step 1: 作業開始
 ```bash
-# developから最新を取得
-git fetch origin develop
-git checkout -b claude/あなたのタスク名 origin/develop
+git fetch origin main
+git checkout -b claude/あなたのタスク名 origin/main
 ```
 
 ### Step 2: 作業中
 - こまめにコミット（1機能 = 1コミット）
-- 共有ファイル（types/index.ts等）を編集したら即push
+- 共有ファイル（types/index.ts等）を触る場合は、PR説明にその旨を書く
+- 作業が長引いたら `git merge origin/main` で main に追従する
 
 ### Step 3: 作業完了
 ```bash
-# developへPR作成
+npm run build          # ビルドが通ることを確認
 git push -u origin claude/あなたのタスク名
-# → GitHub/GitLabでPR作成
+# → GitHub で main 宛ての PR を作成
 ```
 
 ### Step 4: マージ
-- **develop へのマージ**: AI同士で確認してマージ
-- **main へのマージ**: nekoojisanがレビュー後にマージ
+- nekoojisan がレビューして main にマージ
+- マージ後、作業ブランチは削除してOK
 
 ---
 
@@ -105,7 +104,6 @@ public/assets/          ← 人間（nekoojisan）
 | NG | 理由 |
 |----|------|
 | ❌ 他の人が担当中のファイルを編集 | コンフリクト発生 |
-| ❌ developに直接push | レビューなしは危険 |
 | ❌ mainに直接push | 絶対NG |
 | ❌ 既存の型定義を変更 | 全体に影響する |
 | ❌ force push | 履歴が壊れる |
@@ -115,7 +113,7 @@ public/assets/          ← 人間（nekoojisan）
 ## ✅ 作業前チェックリスト
 
 ```
-□ developから最新をpullした
+□ main から最新を取得した
 □ 担当ファイルがTASK_ASSIGNMENTS.mdに記録されている
 □ 他の人が同じファイルを触っていない
 □ ブランチ名が claude/xxx または codex/xxx 形式
